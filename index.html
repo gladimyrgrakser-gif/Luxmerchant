@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FX Merchant | Seamless Forex Solutions</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card-bg: rgba(30, 30, 30, 0.95);
+      --text: #ffffff;
+      --text-muted: #e0e0e0;
+      --accent: #f0f0f0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    nav {
+      background: rgba(0,0,0,0.9);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    header {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)), url('https://thumbs.dreamstime.com/b/luxurious-black-sports-car-parked-front-stunning-modern-villa-featuring-glass-walls-minimalist-design-polished-355640560.jpg') center/cover no-repeat fixed;
+      filter: grayscale(100%) contrast(1.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 2rem;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 5rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    .tagline {
+      font-size: 1.8rem;
+      max-width: 1100px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    section {
+      padding: 100px 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 3.5rem;
+      text-align: center;
+      margin-bottom: 4rem;
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .achievements {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 4rem;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+    }
+
+    .achievements ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      text-align: left;
+    }
+
+    .achievements li {
+      font-size: 1.4rem;
+      color: var(--text-muted);
+      padding: 1rem;
+      border-left: 4px solid var(--accent);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 3rem;
+    }
+
+    .service {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 3rem;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+      text-align: left;
+    }
+
+    .service h3 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    .service p {
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .benefits {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .benefits li {
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      margin: 1rem 0;
+    }
+
+    .cta-wrapper {
+      text-align: center;
+    }
+
+    .cta {
+      background: transparent;
+      color: var(--text);
+      padding: 1.2rem 3rem;
+      border: 2px solid var(--text);
+      border-radius: 6px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cta:hover {
+      background: var(--text);
+      color: var(--bg);
+      box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+    }
+
+    .community {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 4rem;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+      text-align: center;
+    }
+
+    .community ul {
+      list-style: none;
+      max-width: 600px;
+      margin: 2rem auto 0;
+      text-align: left;
+    }
+
+    .community li {
+      font-size: 1.4rem;
+      margin: 1.5rem 0;
+      color: var(--text-muted);
+    }
+
+    .community a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .community a:hover {
+      text-decoration: underline;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.98);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 8rem 2rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      padding: 4rem;
+      border-radius: 16px;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: 0 30px 80px rgba(0,0,0,1);
+      text-align: center;
+    }
+
+    .close {
+      position: absolute;
+      top: 2rem;
+      right: 2.5rem;
+      font-size: 2.8rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .close:hover {
+      color: var(--text);
+    }
+
+    .price {
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: var(--text);
+      margin: 2rem 0;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem;
+      margin: 3rem 0;
+    }
+
+    .payment-logo {
+      width: 100px;
+      height: auto;
+      filter: grayscale(100%) brightness(1.8) contrast(1.2);
+      transition: transform 0.3s;
+    }
+
+    .payment-logo:hover {
+      transform: scale(1.1);
+    }
+
+    .avail-text {
+      font-size: 1.4rem;
+      color: var(--text-muted);
+    }
+
+    .avail-text a {
+      color: var(--text);
+      font-weight: bold;
+    }
+
+    footer {
+      background: rgba(0,0,0,0.9);
+      color: var(--text-muted);
+      text-align: center;
+      padding: 3rem 2rem;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 3.5rem; }
+      .tagline { font-size: 1.4rem; }
+      .cta { padding: 1rem 2.5rem; font-size: 1.3rem; }
+      .payment-logo { width: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">FX Merchant</div>
+    <ul>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#" id="fxbookNav">FXbook</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>FX Merchant 🔱 📉📈</h1>
+    <p class="tagline">Empowering forex merchants with seamless trading tools, risk management strategies, and growth resources. Documented setups, real insights, and merchant-focused solutions for consistent success.</p>
+  </header>
+
+  <section id="achievements" class="achievements">
+    <h2>Verified Merchant Achievements 💪</h2>
+    <ul>
+      <li>✅ Achieved 50%+ profit margins on merchant forex integrations with top platforms.</li>
+      <li>✅ Secured max allocations for payment gateways in volatile markets.</li>
+      <li>✅ Elite merchant status with certified partners like Stripe Forex and PayPal FX.</li>
+      <li>✅ Consistent 80%+ risk mitigation in live trading environments.</li>
+      <li>✅ Funded merchant accounts with proven payout records.</li>
+    </ul>
+    <div class="cta-wrapper">
+      <button class="cta" id="fxbookBtn">View My FXbook</button>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>Exclusive FX Merchant Services 🔥</h2>
+    <div class="services-grid">
+      <div class="service">
+        <h3>FX Merchant Essentials Course 1.0</h3>
+        <p>Master the basics: Payment integrations, bias analysis, order flow for merchants, entry models, and psychology. Build a solid foundation for your forex business.</p>
+        <ul class="benefits">
+          <li>✅ Lifetime access to video lessons and tools.</li>
+          <li>✅ Personal 1:1 support from experts.</li>
+          <li>✅ Group chat for merchant discussions.</li>
+          <li>✅ Risk control templates tailored for payments.</li>
+        </ul>
+        <div class="cta-wrapper">
+          <button class="cta" id="course1Btn">Get VIP Access – Course 1.0</button>
+        </div>
+      </div>
+
+      <div class="service">
+        <h3>Advanced FX Merchant Pro Course 2.0</h3>
+        <p>Dive deep into advanced techniques: Market structure for merchants, smart money concepts, optimal payment timing, and scaling strategies.</p>
+        <ul class="benefits">
+          <li>✅ In-depth modules on forex merchant tools.</li>
+          <li>✅ Real-time signal integrations.</li>
+          <li>✅ Community-driven updates and Q&A.</li>
+          <li>✅ Proven growth hacks for business expansion.</li>
+        </ul>
+        <div class="cta-wrapper">
+          <button class="cta" id="course2Btn">Get VIP Access – Pro Course 2.0</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="community" class="community">
+    <h2>Join the FX Merchant Community 👥</h2>
+    <p>Stay updated with signals, insights, and discussions:</p>
+    <ul>
+      <li>📢 Updates & Signals Channel: Real-time forex merchant tips (<a href="https://t.me/fxmerchants" target="_blank">https://t.me/fxmerchants</a>)</li>
+      <li>💬 Discussion Group: Connect with fellow merchants (<a href="https://t.me/fxmerchants" target="_blank">https://t.me/fxmerchants</a>)</li>
+    </ul>
+  </section>
+
+  <!-- Modals -->
+  <div id="fxbookModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeFxbook">×</span>
+      <h2>My FXbook</h2>
+      <p>View verified performance and results:</p>
+      <div class="cta-wrapper">
+        <a href="https://t.me/+rI8y3t3e-B82MTM1" target="_blank" class="cta">Open in Telegram</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="course1Modal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeCourse1">×</span>
+      <h2>Get Immediate Access to Essentials Course 1.0</h2>
+      <p class="price">$60</p>
+      <p>Payment methods:</p>
+      <div class="payment-methods">
+        <img class="payment-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/GCash_logo.svg/512px-GCash_logo.svg.png" alt="GCash">
+        <img class="payment-logo" src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Bitcoin.svg" alt="Bitcoin">
+        <img class="payment-logo" src="https://upload.wikimedia.org/wikipedia/commons/0/05/Ethereum_logo_2014.svg/512px-Ethereum_logo_2014.svg.png" alt="Ethereum">
+        <img class="payment-logo" src="https://cryptologos.cc/logos/solana-sol-logo.svg?v=040" alt="Solana">
+        <img class="payment-logo" src="https://cryptologos.cc/logos/polygon-matic.svg?v=040" alt="Polygon">
+        <img class="payment-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal">
+      </div>
+      <div class="avail-text">
+        Message us here to AVAIL: <a href="https://t.me/fxmerch" target="_blank">t.me/fxmerch</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="course2Modal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeCourse2">×</span>
+      <h2>Get Immediate Access to Pro Course 2.0</h2>
+      <p class="price">$200</p>
+      <p>Payment methods:</p>
+      <div class="payment-methods">
+        <img class="payment-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/GCash_logo.svg/512px-GCash_logo.svg.png" alt="GCash">
+        <img class="payment-logo" src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Bitcoin.svg" alt="Bitcoin">
+        <img class="payment-logo" src="https://upload.wikimedia.org/wikipedia/commons/0/05/Ethereum_logo_2014.svg/512px-Ethereum_logo_2014.svg.png" alt="Ethereum">
+        <img class="payment-logo" src="https://cryptologos.cc/logos/solana-sol-logo.svg?v=040" alt="Solana">
+        <img class="payment-logo" src="https://cryptologos.cc/logos/polygon-matic.svg?v=040" alt="Polygon">
+        <img class="payment-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal">
+      </div>
+      <div class="avail-text">
+        Message us here to AVAIL: <a href="https://t.me/fxmerch" target="_blank">t.me/fxmerch</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 FX Merchant – All Rights Reserved | Makati City, Philippines
+  </footer>
+
+  <script>
+    const modals = {
+      fxbook: document.getElementById('fxbookModal'),
+      course1: document.getElementById('course1Modal'),
+      course2: document.getElementById('course2Modal')
+    };
+
+    const btns = {
+      fxbook: document.getElementById('fxbookBtn'),
+      fxbookNav: document.getElementById('fxbookNav'),
+      course1: document.getElementById('course1Btn'),
+      course2: document.getElementById('course2Btn')
+    };
+
+    const closes = {
+      fxbook: document.getElementById('closeFxbook'),
+      course1: document.getElementById('closeCourse1'),
+      course2: document.getElementById('closeCourse2')
+    };
+
+    btns.fxbook.onclick = btns.fxbookNav.onclick = () => modals.fxbook.style.display = 'flex';
+    btns.course1.onclick = () => modals.course1.style.display = 'flex';
+    btns.course2.onclick = () => modals.course2.style.display = 'flex';
+
+    closes.fxbook.onclick = () => modals.fxbook.style.display = 'none';
+    closes.course1.onclick = () => modals.course1.style.display = 'none';
+    closes.course2.onclick = () => modals.course2.style.display = 'none';
+
+    window.onclick = (e) => {
+      if (e.target.classList.contains('modal')) {
+        e.target.style.display = 'none';
+      }
+    };
+  </script>
+</body>
+</html>
